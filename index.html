@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Think in English - Daily 99 Sentences & 3-5-1 Practice Hub</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --card-inner: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --accent-warm: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Navigation Tabs */
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Card Panels */
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .panel.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Routine 3-5-1 Banner */
+    .routine-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 700px) {
+      .routine-banner { grid-template-columns: 1fr; }
+    }
+    .routine-step-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+    .step-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-3min { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .badge-5min { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-1min { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+    /* Notice Think Build Use Interactive Flow */
+    .framework-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .flow-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .flow-box.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .flow-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* Controls & Buttons */
+    .btn {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(1.1); }
+    .btn-secondary { background: var(--card-inner); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--primary); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Categories & Sentences List */
+    .cat-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .cat-chip {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-chip:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+    .cat-chip.active {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--primary);
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    .sentence-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 480px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .sentence-row {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+    .sentence-row:hover {
+      border-color: var(--primary);
+      transform: translateX(2px);
+    }
+    .sentence-row.selected {
+      border-color: var(--primary);
+      border-left: 4px solid var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+    }
+    .sentence-main {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sentence-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Audio & Speech Controls */
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-inner);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    /* Monologue & Practice Area */
+    textarea {
+      width: 100%;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      min-height: 80px;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Substitution Slot Engine */
+    .substitution-card {
+      background: var(--card-inner);
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sub-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sub-chip {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sub-chip:hover {
+      background: rgba(16, 185, 129, 0.3);
+    }
+
+    /* Timer Widget */
+    .timer-display {
+      font-family: monospace;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #60a5fa;
+      background: var(--card-inner);
+      padding: 4px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
+    /* Log / History */
+    .history-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <div class="brand-title">🧠 Think in English <span style="font-size: 0.8rem; font-weight: 400; color: var(--accent);">Direct Wiring Engine</span></div>
+      <div class="brand-subtitle">Eliminate mental translation with the 99 Chunks, Notice-Think-Build-Use method, and 3-5-1 Daily Sprint.</div>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      <button class="btn btn-secondary btn-sm" onclick="showLocalServerModal()" style="font-size: 0.75rem;">
+        🔒 Microphone Permission Fix
+      </button>
+      <span id="streakBadge" style="background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #fbbf24; font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; font-weight: 600;">
+        🔥 Day Streak: <span id="streakCount">1</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('practice')">⚡ Daily 3-5-1 Sprint</button>
+    <button class="tab-btn" onclick="switchTab('library')">📚 99 Sentences Library</button>
+    <button class="tab-btn" onclick="switchTab('builder')">🛠️ Substitution & Build</button>
+    <button class="tab-btn" onclick="switchTab('monologue')">🗣️ Inner Monologue Trainer</button>
+  </nav>
+
+  <!-- TAB 1: Daily 3-5-1 Sprint -->
+  <section id="panel-practice" class="panel active">
+    <!-- 3-5-1 Routine Description -->
+    <div class="routine-banner">
+      <div class="routine-step-card">
+        <span class="step-badge badge-3min">Step 1 • 3 Mins</span>
+        <strong style="font-size: 0.95rem;">Notice & Absorb</strong>
+        <p style="font-size: 0.8rem; color: var(--muted);">Listen & shadow 3 targeted native sentences. Notice phrasing & rhythm without translating.</p>
+      </div>
+      <div class="routine-step-card">
+        <span class="step-badge badge-5min">Step 2 • 5 Mins</span>
+        <strong style="font-size: 0.95rem;">Build & Adapt</strong>
+        <p style="font-size: 0.8rem; color: var(--muted);">Swap words, modify tenses, and formulate 3 custom variations directly connected to your life.</p>
+      </div>
+      <div class="routine-step-card">
+        <span class="step-badge badge-1min">Step 3 • 1 Min</span>
+        <strong style="font-size: 0.95rem;">Fire & Speak</strong>
+        <p style="font-size: 0.8rem; color: var(--muted);">Say the sentences out loud instantly from memory without glancing at written notes.</p>
+      </div>
+    </div>
+
+    <!-- Active Practice Workspace -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 style="font-size: 1.15rem; font-weight: 700;">Today's Workout Sprint</h2>
+          <span style="font-size: 0.8rem; color: var(--muted);">Focus chunk: <span id="currentChunkGroup" style="color: #60a5fa; font-weight: 600;">Daily Routines & Actions</span></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="timer-display" id="timerBox">03:00</div>
+          <button class="btn btn-primary btn-sm" id="timerToggleBtn" onclick="toggleTimer()">▶ Start Timer</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetTimer()">↺</button>
+        </div>
+      </div>
+
+      <!-- Notice - Think - Build - Use Interactive Stages -->
+      <div class="framework-flow">
+        <!-- 1. NOTICE -->
+        <div class="flow-box active" id="flow-notice">
+          <div class="flow-title">
+            <span style="color: #60a5fa;">① NOTICE</span>
+            <span style="font-size: 0.75rem; color: var(--muted); font-weight: 400;">(Observe natural phrasing & pronunciation)</span>
+          </div>
+          <div style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px;" id="targetSentenceText">
+            "I'm heading out to grab some coffee before I get started."
+          </div>
+          <div style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 10px;" id="targetSentenceTip">
+            Notice how native speakers say "grab some coffee" instead of "buy coffee", and "get started" instead of "start working".
+          </div>
+          <div class="audio-bar">
+            <button class="btn btn-secondary btn-sm" onclick="speakText(document.getElementById('targetSentenceText').innerText, 0.85)">
+              🔊 Slow (0.85x)
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="speakText(document.getElementById('targetSentenceText').innerText, 1.0)">
+              🔊 Normal (1.0x)
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="pickNextSentence()">
+              🎲 Next Random Sentence
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. THINK & INTERNAL REHEARSAL -->
+        <div class="flow-box" id="flow-think">
+          <div class="flow-title">
+            <span style="color: #34d399;">② THINK</span>
+            <span style="font-size: 0.75rem; color: var(--muted); font-weight: 400;">(Visualize the scene, bypass mother tongue)</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 8px;">
+            Close your eyes for 5 seconds. Visualize yourself actually putting on your coat and walking out to grab coffee. Mentally feel the intention in English directly.
+          </p>
+          <button class="btn btn-secondary btn-sm" onclick="markThinkDone()">✓ I've visualized it directly</button>
+        </div>
+
+        <!-- 3. BUILD -->
+        <div class="flow-box" id="flow-build">
+          <div class="flow-title">
+            <span style="color: #fbbf24;">③ BUILD</span>
+            <span style="font-size: 0.75rem; color: var(--muted); font-weight: 400;">(Personalize with substitution, voice typing & AI diagnosis)</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">
+            Rewrite the sentence for your actual current moment. You can type or use <strong>Voice Typing</strong> to speak your draft:
+          </p>
+          <div style="position: relative;">
+            <textarea id="buildInput" rows="2" placeholder="e.g. Type or click Voice Typing to say: I sit in the library to write my book..."></textarea>
+            <div id="voiceTypingIndicator" style="display: none; position: absolute; right: 10px; bottom: 10px; font-size: 0.75rem; color: #ef4444; background: rgba(0,0,0,0.6); padding: 2px 8px; border-radius: 4px; border: 1px solid #ef4444; align-items: center; gap: 4px;">
+              🔴 Recording speech...
+            </div>
+          </div>
+          
+          <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <button class="btn btn-secondary btn-sm" id="btnVoiceTyping" onclick="toggleVoiceTyping()">
+              🎙️ Voice Typing (Dictate)
+            </button>
+            <button class="btn btn-primary btn-sm" id="btnAiReview" onclick="analyzeBuildSentence()">
+              🤖 AI Review & Diagnose
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="speakText(document.getElementById('buildInput').value)">
+              🔊 Listen My Version
+            </button>
+            <button class="btn btn-accent btn-sm" onclick="saveToSprintHistory()">
+              💾 Save Variation
+            </button>
+            <button class="btn btn-secondary btn-sm" style="margin-left: auto; font-size: 0.75rem;" onclick="toggleApiKeyModal()">
+              ⚙️ AI Settings
+            </button>
+          </div>
+
+          <!-- AI Feedback Card Display -->
+          <div id="aiFeedbackBox" style="display: none; margin-top: 14px; background: #131d33; border: 1px solid #3b82f6; border-radius: 10px; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-size: 0.85rem; font-weight: 700; color: #60a5fa; display: flex; align-items: center; gap: 6px;">
+                💡 Coach Diagnosis & Natural Rephrasing
+              </span>
+              <span id="aiEngineLabel" style="font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: rgba(59,130,246,0.2); color: #93c5fd;">Smart Diagnostic Coach</span>
+            </div>
+            
+            <!-- Diagnosis details -->
+            <div id="aiFeedbackContent" style="display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. USE -->
+        <div class="flow-box" id="flow-use">
+          <div class="flow-title">
+            <span style="color: #a78bfa;">④ USE</span>
+            <span style="font-size: 0.75rem; color: var(--muted); font-weight: 400;">(Speak aloud 3 times, Record & Playback with Pronunciation Guide)</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">
+            Say your customized version out loud! Record your voice, replay it to hear yourself, and inspect word stress, Flap T, and linking phonetics.
+          </p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;">
+            <button class="btn btn-primary btn-sm" id="btnRecordToggle" onclick="toggleAudioRecording()">
+              🎙️ Start Recording & Check
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btnPlaybackUser" onclick="playUserRecording()" disabled style="opacity: 0.5;">
+              ▶️ Playback My Voice
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="speakTargetForComparison()">
+              🔊 Hear Native Model (Comparison)
+            </button>
+            <button class="btn btn-accent btn-sm" onclick="analyzePronunciationDifficulties()">
+              🔍 Pronunciation & Linking Coach (Flap T / Stress)
+            </button>
+          </div>
+
+          <!-- Speech Evaluation Display -->
+          <div id="speechEvaluationBox" style="display: none; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-top: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-size: 0.8rem; font-weight: 700; color: #38bdf8;">🎙️ Voice Recognition Result:</span>
+              <span id="speechMatchBadge" style="font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; font-weight: 600;"></span>
+            </div>
+            <div id="speechTranscriptText" style="font-size: 0.95rem; font-weight: 600; color: #fff;"></div>
+            <div id="speechComparisonDetail" style="margin-top: 6px; font-size: 0.82rem; color: var(--muted);"></div>
+          </div>
+
+          <!-- Pronunciation & Linking Guide Box -->
+          <div id="pronunciationGuideBox" style="display: none; background: #0f172a; border: 1px solid #8b5cf6; border-radius: 10px; padding: 14px; margin-top: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-size: 0.85rem; font-weight: 700; color: #a78bfa;">
+                🗣️ Pronunciation Breakdown (Flap T, Connected Speech & Stress)
+              </span>
+              <span style="font-size: 0.72rem; color: #c4b5fd; background: rgba(139, 92, 246, 0.2); padding: 2px 8px; border-radius: 4px;">
+                Phonetic & Rhythm Breakdown
+              </span>
+            </div>
+            <div id="pronunciationGuideContent" style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem;">
+              <!-- Inserted dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Settings Modal -->
+  <div id="aiModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; max-width: 500px; width: 100%; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">⚙️ AI Coach Configuration</h3>
+        <button onclick="toggleApiKeyModal()" style="background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer;">✕</button>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--muted); line-height: 1.4;">
+        By default, the tool includes a built-in English collocations & phrasing diagnostic engine that works <strong>100% offline</strong> without any key! If you want deep live generative AI explanations, you can optionally connect OpenAI or Gemini API keys below. Keys are stored safely only in your browser's local storage.
+      </p>
+
+      <div>
+        <label style="font-size: 0.8rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px;">Provider:</label>
+        <select id="aiProviderSelect" style="width: 100%; padding: 8px; border-radius: 6px; background: var(--card-inner); border: 1px solid var(--border); color: #fff;">
+          <option value="builtin">Built-in Expert Diagnostic Coach (No Key Needed / Instant)</option>
+          <option value="gemini">Google Gemini API (gemini-1.5-flash / gemini-2.0-flash)</option>
+          <option value="openai">OpenAI API (gpt-4o-mini / gpt-4o)</option>
+        </select>
+      </div>
+
+      <div id="apiKeyGroup" style="display: none;">
+        <label style="font-size: 0.8rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px;">API Key:</label>
+        <input type="password" id="userApiKeyInput" placeholder="sk-... or AIzaSy..." style="width: 100%; padding: 8px; border-radius: 6px; background: var(--card-inner); border: 1px solid var(--border); color: #fff;">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+        <button class="btn btn-secondary btn-sm" onclick="toggleApiKeyModal()">Cancel</button>
+        <button class="btn btn-primary btn-sm" onclick="saveAiSettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: 99 Sentences Library -->
+  <section id="panel-library" class="panel">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+        <h2 style="font-size: 1.15rem; font-weight: 700;">The 99 Natural Thinking Sentences</h2>
+        <span style="font-size: 0.8rem; color: var(--muted);">Click any sentence to load into the Practice Studio or hear standard audio.</span>
+      </div>
+
+      <!-- Categories -->
+      <div class="cat-chips" id="categoryChips">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Sentence List -->
+      <div class="sentence-grid" id="sentenceListContainer">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: Substitution & Build Engine -->
+  <section id="panel-builder" class="panel">
+    <div class="card">
+      <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">Sentence Substitution Engine</h2>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">
+        Bypass grammar struggle by fixing the sentence spine and quickly slotting in everyday variations.
+      </p>
+
+      <div class="substitution-card">
+        <div style="font-size: 0.9rem; color: var(--muted);">Core Pattern:</div>
+        <div id="builderSpine" style="font-size: 1.1rem; font-weight: 700; color: #60a5fa;">
+          "I'm about to [ACTION] as soon as I [FINISH_SOMETHING]."
+        </div>
+
+        <div style="margin-top: 10px;">
+          <div style="font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px;">Quick Substitution Suggestions (Click to fill):</div>
+          <div class="sub-chips">
+            <span class="sub-chip" onclick="applyBuilderSub('make some lunch', 'send this email')">make lunch / send email</span>
+            <span class="sub-chip" onclick="applyBuilderSub('leave the house', 'wrap up this call')">leave house / wrap up call</span>
+            <span class="sub-chip" onclick="applyBuilderSub('take a break', 'finish this paragraph')">take a break / finish paragraph</span>
+            <span class="sub-chip" onclick="applyBuilderSub('go to bed', 'brush my teeth')">go to bed / brush teeth</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <label style="font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px;">Your Created Sentence:</label>
+          <input type="text" id="builderOutputInput" style="width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 6px;" value="I'm about to take a walk as soon as I finish this chapter.">
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 6px;">
+          <button class="btn btn-primary btn-sm" onclick="speakText(document.getElementById('builderOutputInput').value)">🔊 Pronounce</button>
+          <button class="btn btn-accent btn-sm" onclick="saveVariationLog(document.getElementById('builderOutputInput').value)">💾 Log to Today's Practice</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Inner Monologue Trainer -->
+  <section id="panel-monologue" class="panel">
+    <div class="card">
+      <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">Daily Inner Monologue Log</h2>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">
+        Narrate what you are doing in real time. Instead of thinking in your native language, jot down simple 1-sentence snapshots of your environment or immediate thoughts.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <textarea id="monologueInput" rows="3" placeholder="What are you doing or feeling right now? e.g., The tea is a bit too hot, so I'm waiting a couple of minutes before drinking it..."></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-secondary btn-sm" onclick="speakText(document.getElementById('monologueInput').value)">🔊 Read Back</button>
+            <button class="btn btn-primary btn-sm" onclick="recordMonologueEntry()">Add to Thinking Log</button>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="exportPracticeLog()">📥 Export Practice Log (.md)</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <h3 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 10px;">Your Active Practice Log for Today:</h3>
+        <div id="monologueHistory" style="display: flex; flex-direction: column; gap: 8px;">
+          <!-- Items inserted dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// The 99 Everyday Sentences grouped across 10 Practical Dimensions
+const SENTENCE_DB = [
+  // 1. Morning & Daily Routines (1-10)
+  { cat: "Daily Routines", text: "I usually get up around seven and brew a fresh cup of coffee.", tip: "Use 'brew' instead of always saying 'make'." },
+  { cat: "Daily Routines", text: "I'm heading out the door in five minutes.", tip: "'Heading out' feels much more spontaneous and native." },
+  { cat: "Daily Routines", text: "Let me quickly brush my teeth and grab my backpack.", tip: "'Let me quickly...' is a great starter for inner monologue." },
+  { cat: "Daily Routines", text: "I should probably drink some water before doing anything else.", tip: "Notice the soft modal 'should probably'." },
+  { cat: "Daily Routines", text: "I'm just waiting for the kettle to boil.", tip: "Present continuous describing waiting moments." },
+  { cat: "Daily Routines", text: "I need to make sure I don't forget my umbrella today.", tip: "'Make sure I don't...' is a high frequency thinking pattern." },
+  { cat: "Daily Routines", text: "I'm about to step into the shower.", tip: "'About to...' replaces 'I will soon'." },
+  { cat: "Daily Routines", text: "I'll just grab a quick bite on my way to the station.", tip: "'Grab a quick bite' means eat something light/fast." },
+  { cat: "Daily Routines", text: "Time to tidy up the desk before getting down to work.", tip: "'Getting down to work' = start working in earnest." },
+  { cat: "Daily Routines", text: "I'm setting my alarm for tomorrow morning.", tip: "Simple, immediate action description." },
+
+  // 2. Making Decisions & Actions (11-20)
+  { cat: "Decisions & Actions", text: "What should I tackle first on my to-do list?", tip: "'Tackle' is active and dynamic for tasks." },
+  { cat: "Decisions & Actions", text: "Let's go with the simpler option for now.", tip: "'Go with' = choose." },
+  { cat: "Decisions & Actions", text: "I'm torn between staying in and going for a walk.", tip: "'Torn between' express mild hesitation naturally." },
+  { cat: "Decisions & Actions", text: "I might as well finish this draft before lunch.", tip: "'Might as well' expresses reasonable willingness." },
+  { cat: "Decisions & Actions", text: "Let's see how much time I have left today.", tip: "Classic checking phrase." },
+  { cat: "Decisions & Actions", text: "I'll figure it out as I go along.", tip: "Confidence in problem solving without stress." },
+  { cat: "Decisions & Actions", text: "I'd better make up my mind quickly.", tip: "'Make up my mind' = decide." },
+  { cat: "Decisions & Actions", text: "Let me take a second look before sending this.", tip: "Careful double-checking." },
+  { cat: "Decisions & Actions", text: "I'm going to put this on hold until tomorrow.", tip: "'Put on hold' = postpone." },
+  { cat: "Decisions & Actions", text: "That sounds like a sensible way forward.", tip: "Great for validating your own choices." },
+
+  // 3. Describing Surroundings & Environment (21-30)
+  { cat: "Surroundings", text: "The weather looks pretty overcast this afternoon.", tip: "Use 'overcast' instead of 'many clouds'." },
+  { cat: "Surroundings", text: "It's surprisingly quiet in here right now.", tip: "Collocation: 'surprisingly quiet'." },
+  { cat: "Surroundings", text: "There's a gentle breeze coming through the window.", tip: "Sensory descriptive thinking." },
+  { cat: "Surroundings", text: "The room feels a little stuffy; I should open the window.", tip: "'Stuffy' = lacking fresh air." },
+  { cat: "Surroundings", text: "Traffic seems heavier than usual today.", tip: "Comparative observation." },
+  { cat: "Surroundings", text: "The aroma of roasted coffee fills the entire kitchen.", tip: "Sensory awareness." },
+  { cat: "Surroundings", text: "The sunset is creating a warm glow across the skyline.", tip: "Rich visual description." },
+  { cat: "Surroundings", text: "My desk is getting a bit cluttered again.", tip: "'Cluttered' = messy with objects." },
+  { cat: "Surroundings", text: "It's starting to drizzle outside.", tip: "'Drizzle' = very light rain." },
+  { cat: "Surroundings", text: "The lighting in this café is just right for reading.", tip: "Atmospheric commentary." },
+
+  // 4. Feelings & Physical States (31-40)
+  { cat: "Feelings & States", text: "I'm feeling a bit drained after that long meeting.", tip: "'Drained' = mentally/physically exhausted." },
+  { cat: "Feelings & States", text: "My eyes are getting tired from staring at the screen.", tip: "Real-time bodily sensation." },
+  { cat: "Feelings & States", text: "I feel quite refreshed after taking that short break.", tip: "Contrast with tired." },
+  { cat: "Feelings & States", text: "I have a slight headache creeping up on me.", tip: "Natural idiom for developing discomfort." },
+  { cat: "Feelings & States", text: "I'm really excited about how this idea is developing.", tip: "Positive emotional reinforcement." },
+  { cat: "Feelings & States", text: "I'm feeling a little restless; I need to stretch.", tip: "'Restless' = unable to sit still." },
+  { cat: "Feelings & States", text: "That gave me an unexpected boost of energy.", tip: "Great chunk for renewed motivation." },
+  { cat: "Feelings & States", text: "I'm completely in the zone right now.", tip: "'In the zone' = deep flow state." },
+  { cat: "Feelings & States", text: "My shoulders feel tense; I should relax them.", tip: "Mindfulness in English." },
+  { cat: "Feelings & States", text: "I feel relieved now that this part is behind me.", tip: "'Behind me' = finished." },
+
+  // 5. Opinions & Preferences (41-50)
+  { cat: "Opinions & Preferences", text: "I'd rather stick with what I know works best.", tip: "'I'd rather...' is essential for preference." },
+  { cat: "Opinions & Preferences", text: "To be honest, that doesn't appeal to me very much.", tip: "Polite personal dislike." },
+  { cat: "Opinions & Preferences", text: "I find it much easier to write early in the morning.", tip: "'I find it [adjective] to [verb]' formula." },
+  { cat: "Opinions & Preferences", text: "As far as I'm concerned, consistency beats speed.", tip: "A fundamental philosophy phrase." },
+  { cat: "Opinions & Preferences", text: "I have a soft spot for quiet, corner coffee shops.", tip: "'Have a soft spot for' = fondness." },
+  { cat: "Opinions & Preferences", text: "I prefer working in short, focused sprints.", tip: "Describing work style." },
+  { cat: "Opinions & Preferences", text: "That seems like a reasonable compromise to me.", tip: "Balanced assessment." },
+  { cat: "Opinions & Preferences", text: "I'm not particularly keen on noisy environments.", tip: "'Not particularly keen on' = dislike gently." },
+  { cat: "Opinions & Preferences", text: "From my experience, simplicity always wins.", tip: "Drawing conclusions." },
+  { cat: "Opinions & Preferences", text: "I'd lean toward keeping things minimal.", tip: "'Lean toward' = inclined to." },
+
+  // 6. Requests & Soft Interpersonal Chunks (51-60)
+  { cat: "Interpersonal", text: "Would you mind if I took a look at that?", tip: "Polite inquiry." },
+  { cat: "Interpersonal", text: "Could you possibly give me a hand with this?", tip: "Soft, polite request." },
+  { cat: "Interpersonal", text: "I was wondering if you had a couple of minutes to chat.", tip: "High-level courtesy opener." },
+  { cat: "Interpersonal", text: "Feel free to let me know if anything changes.", tip: "Warm conversational closing." },
+  { cat: "Interpersonal", text: "Thanks for pointing that out; I appreciate it.", tip: "Expressing genuine gratitude." },
+  { cat: "Interpersonal", text: "I see what you mean, but let's look at another angle.", tip: "Diplomatic disagreement." },
+  { cat: "Interpersonal", text: "That makes a lot of sense; thanks for explaining.", tip: "Active listening confirmation." },
+  { cat: "Interpersonal", text: "Do you happen to know where I can find that file?", tip: "'Do you happen to know...' = natural query." },
+  { cat: "Interpersonal", text: "Let me get back to you as soon as I double-check.", tip: "Professional deferred response." },
+  { cat: "Interpersonal", text: "I really appreciate your feedback on this draft.", tip: "Receptive mindset." },
+
+  // 7. Problem-Solving & Navigation (61-70)
+  { cat: "Problem Solving", text: "Let me take a step back and look at the bigger picture.", tip: "Crucial meta-cognition chunk." },
+  { cat: "Problem Solving", text: "There must be a simpler workaround for this issue.", tip: "Focusing on solutions." },
+  { cat: "Problem Solving", text: "I might have overlooked a tiny detail somewhere.", tip: "Self-correcting awareness." },
+  { cat: "Problem Solving", text: "Let's break this down into smaller, manageable chunks.", tip: "Agile thinking in English." },
+  { cat: "Problem Solving", text: "It's not working as expected; let's troubleshoot step-by-step.", tip: "Systematic investigation." },
+  { cat: "Problem Solving", text: "Let's rule out the obvious possibilities first.", tip: "'Rule out' = eliminate." },
+  { cat: "Problem Solving", text: "That didn't pan out, but at least we learned from it.", tip: "'Pan out' = turn out successful." },
+  { cat: "Problem Solving", text: "I need to look this up in the documentation.", tip: "Everyday technical routine." },
+  { cat: "Problem Solving", text: "Let's see if restarting solves the glitch.", tip: "Practical diagnosis." },
+  { cat: "Problem Solving", text: "We're on the right track; we just need a few tweaks.", tip: "Encouraging problem-solving tone." },
+
+  // 8. Future Plans & Intentions (71-80)
+  { cat: "Future Plans", text: "I'm planning to carve out an hour this evening for reading.", tip: "'Carve out time' = deliberately reserve time." },
+  { cat: "Future Plans", text: "I aim to wrap up this milestone before the weekend.", tip: "'Aim to wrap up' expresses clear target." },
+  { cat: "Future Plans", text: "I'll look into that first thing tomorrow morning.", tip: "'First thing tomorrow morning' = idiom." },
+  { cat: "Future Plans", text: "I'm hoping to get some fresh air later today.", tip: "Desire/intention." },
+  { cat: "Future Plans", text: "Once this is done, I'll move straight to the next chapter.", tip: "'Move straight to...' avoids downtime." },
+  { cat: "Future Plans", text: "I'm going to set aside thirty minutes for English shadowing.", tip: "'Set aside' = allocate." },
+  { cat: "Future Plans", text: "I intend to keep my routine very simple this week.", tip: "Intention declaration." },
+  { cat: "Future Plans", text: "We'll see how things unfold over the next couple of days.", tip: "'How things unfold' = how events develop." },
+  { cat: "Future Plans", text: "I'm looking forward to unwinding tonight.", tip: "'Unwind' = decompress/relax." },
+  { cat: "Future Plans", text: "My priority for tomorrow is getting this project finished.", tip: "Clear goal setting." },
+
+  // 9. Reflection & Self-Check (81-90)
+  { cat: "Self-Reflection", text: "All things considered, today was a fairly productive day.", tip: "'All things considered' = summary marker." },
+  { cat: "Self-Reflection", text: "I could have paced myself a little better this afternoon.", tip: "Gentle self-evaluation." },
+  { cat: "Self-Reflection", text: "What's the one thing I learned today that I can keep?", tip: "Constructive daily debrief." },
+  { cat: "Self-Reflection", text: "I managed to stay focused without getting too distracted.", tip: "Positive reinforcement." },
+  { cat: "Self-Reflection", text: "Tomorrow is another opportunity to start fresh.", tip: "Healthy mindset chunk." },
+  { cat: "Self-Reflection", text: "It felt so much smoother thinking directly without translating.", tip: "Metacognitive language awareness." },
+  { cat: "Self-Reflection", text: "I'm definitely making steady progress day by day.", tip: "Affirming long-term consistency." },
+  { cat: "Self-Reflection", text: "I should give myself credit for sticking with the routine.", tip: "'Give myself credit' = acknowledge effort." },
+  { cat: "Self-Reflection", text: "No need to rush; progress takes time.", tip: "Calming inner voice." },
+  { cat: "Self-Reflection", text: "I'm proud of completing my practice session today.", tip: "Positive closure." },
+
+  // 10. Bridge Words & Conversational Fillers (91-99)
+  { cat: "Bridge Fillers", text: "Now that I think about it, that makes total sense.", tip: "Bridge phrase to hold thought flow." },
+  { cat: "Bridge Fillers", text: "How should I put this into words?", tip: "Native hesitation filler when searching for thought." },
+  { cat: "Bridge Fillers", text: "What I'm trying to say is that clarity comes first.", tip: "Clarifying thought trajectory." },
+  { cat: "Bridge Fillers", text: "Come to think of it, I've seen this before.", tip: "'Come to think of it' = sudden realization." },
+  { cat: "Bridge Fillers", text: "At the end of the day, it's all about consistency.", tip: "Classic summarizing idiom." },
+  { cat: "Bridge Fillers", text: "In other words, we can keep things much simpler.", tip: "Rephrasing chunk." },
+  { cat: "Bridge Fillers", text: "Speaking of which, did I reply to that message?", tip: "Associative thought transition." },
+  { cat: "Bridge Fillers", text: "As a matter of fact, I was just about to do that.", tip: "'As a matter of fact' = indeed/actually." },
+  { cat: "Bridge Fillers", text: "Long story short, it turned out much better than expected.", tip: "Expressing satisfying outcome." }
+];
+
+// App State
+let activeIndex = 0;
+let timerSeconds = 180;
+let timerInterval = null;
+let isTimerRunning = false;
+let practiceLog = [];
+
+// Speech Synthesis
+function speakText(text, rate = 1.0) {
+  if (!('speechSynthesis' in window)) {
+    alert("Speech synthesis is not supported in this browser.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = rate;
+  window.speechSynthesis.speak(utterance);
+}
+
+// Tab Switching
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
+  
+  event.currentTarget.classList.add('active');
+  const target = document.getElementById('panel-' + tabId);
+  if (target) target.classList.add('active');
+}
+
+// Render Library
+function initLibrary() {
+  const cats = [...new Set(SENTENCE_DB.map(s => s.cat))];
+  const catContainer = document.getElementById('categoryChips');
+  catContainer.innerHTML = `<span class="cat-chip active" onclick="filterCategory('All', this)">All (99)</span>`;
+  cats.forEach(c => {
+    const count = SENTENCE_DB.filter(s => s.cat === c).length;
+    catContainer.innerHTML += `<span class="cat-chip" onclick="filterCategory('${c}', this)">${c} (${count})</span>`;
+  });
+  renderSentenceList(SENTENCE_DB);
+}
+
+function filterCategory(cat, el) {
+  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  if (cat === 'All') {
+    renderSentenceList(SENTENCE_DB);
+  } else {
+    renderSentenceList(SENTENCE_DB.filter(s => s.cat === cat));
+  }
+}
+
+function renderSentenceList(list) {
+  const container = document.getElementById('sentenceListContainer');
+  container.innerHTML = '';
+  list.forEach((item, idx) => {
+    const origIndex = SENTENCE_DB.indexOf(item);
+    const div = document.createElement('div');
+    div.className = `sentence-row ${origIndex === activeIndex ? 'selected' : ''}`;
+    div.innerHTML = `
+      <div class="sentence-main">
+        <span>#${origIndex + 1}. "${item.text}"</span>
+        <span class="sentence-meta">💡 ${item.tip} • <strong>[${item.cat}]</strong></span>
+      </div>
+      <div style="display: flex; gap: 6px;">
+        <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); speakText('${item.text.replace(/'/g, "\\'")}')">🔊 Play</button>
+        <button class="btn btn-primary btn-sm" onclick="loadSentenceIntoPractice(${origIndex})">⚡ Practice</button>
+      </div>
+    `;
+    div.onclick = () => loadSentenceIntoPractice(origIndex);
+    container.appendChild(div);
+  });
+}
+
+function loadSentenceIntoPractice(index) {
+  activeIndex = index;
+  const sentence = SENTENCE_DB[index];
+  document.getElementById('targetSentenceText').innerText = `"${sentence.text}"`;
+  document.getElementById('targetSentenceTip').innerText = `Notice: ${sentence.tip}`;
+  document.getElementById('currentChunkGroup').innerText = `${sentence.cat} (#${index + 1})`;
+  
+  // Update builder spine
+  document.getElementById('builderSpine').innerText = `"${sentence.text}"`;
+  
+  // Highlight in library
+  document.querySelectorAll('.sentence-row').forEach((r, i) => {
+    r.classList.toggle('selected', i === index);
+  });
+
+  // Switch to practice panel
+  document.querySelectorAll('.tab-btn')[0].click();
+}
+
+function pickNextSentence() {
+  const rand = Math.floor(Math.random() * SENTENCE_DB.length);
+  loadSentenceIntoPractice(rand);
+}
+
+function markThinkDone() {
+  const box = document.getElementById('flow-think');
+  box.style.borderColor = 'var(--accent)';
+  const btn = box.querySelector('button');
+  btn.innerText = '✓ Visualized in English!';
+  btn.style.color = '#34d399';
+  document.getElementById('buildInput').focus();
+}
+
+// Timer Logic
+function updateTimerDisplay() {
+  const mins = Math.floor(timerSeconds / 60);
+  const secs = timerSeconds % 60;
+  document.getElementById('timerBox').innerText = 
+    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('timerToggleBtn');
+  if (isTimerRunning) {
+    clearInterval(timerInterval);
+    isTimerRunning = false;
+    btn.innerText = '▶ Resume Timer';
+  } else {
+    isTimerRunning = true;
+    btn.innerText = '⏸ Pause Timer';
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.innerText = '✓ Sprint Completed!';
+        alert("🎉 3-Minute Sprint complete! Now proceed to build & test your customized sentence!");
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  isTimerRunning = false;
+  timerSeconds = 180;
+  updateTimerDisplay();
+  document.getElementById('timerToggleBtn').innerText = '▶ Start Timer';
+}
+
+// Builder Tab
+function applyBuilderSub(action, condition) {
+  const input = document.getElementById('builderOutputInput');
+  input.value = `I'm about to ${action} as soon as I ${condition}.`;
+}
+
+function saveVariationLog(text) {
+  if (!text.trim()) return;
+  addToHistory(`[Substitution] ${text}`);
+  alert("Saved to today's practice log!");
+}
+
+function saveToSprintHistory() {
+  const text = document.getElementById('buildInput').value.trim();
+  if (!text) {
+    alert("Please write a custom variation before saving!");
+    return;
+  }
+  addToHistory(`[Variation] ${text}`);
+  alert("Great job! Your variation has been saved. Now practice speaking it aloud 3 times!");
+}
+
+// ---------------------------------------------------------------------
+// AI Sentence Revision & Diagnostic Engine
+// ---------------------------------------------------------------------
+function toggleApiKeyModal() {
+  const modal = document.getElementById('aiModal');
+  const isShown = modal.style.display === 'flex';
+  modal.style.display = isShown ? 'none' : 'flex';
+  if (!isShown) {
+    const provider = localStorage.getItem('tie_ai_provider') || 'builtin';
+    const key = localStorage.getItem('tie_ai_key') || '';
+    document.getElementById('aiProviderSelect').value = provider;
+    document.getElementById('userApiKeyInput').value = key;
+    document.getElementById('apiKeyGroup').style.display = provider === 'builtin' ? 'none' : 'block';
+  }
+}
+
+document.getElementById('aiProviderSelect').addEventListener('change', (e) => {
+  document.getElementById('apiKeyGroup').style.display = e.target.value === 'builtin' ? 'none' : 'block';
+});
+
+function saveAiSettings() {
+  const provider = document.getElementById('aiProviderSelect').value;
+  const key = document.getElementById('userApiKeyInput').value.trim();
+  localStorage.setItem('tie_ai_provider', provider);
+  localStorage.setItem('tie_ai_key', key);
+  toggleApiKeyModal();
+  alert("AI settings saved successfully!");
+}
+
+async function analyzeBuildSentence() {
+  const text = document.getElementById('buildInput').value.trim();
+  const feedbackBox = document.getElementById('aiFeedbackBox');
+  const feedbackContent = document.getElementById('aiFeedbackContent');
+  const btn = document.getElementById('btnAiReview');
+  const reference = SENTENCE_DB[activeIndex].text;
+
+  if (!text) {
+    alert("Please type a sentence into the input box first!");
+    return;
+  }
+
+  feedbackBox.style.display = 'block';
+  feedbackContent.innerHTML = `<div style="color: #94a3b8; font-style: italic;">Analyzing sentence structure, prepositions, tenses, and native naturalness...</div>`;
+  btn.disabled = true;
+  btn.innerText = 'Analyzing...';
+
+  const provider = localStorage.getItem('tie_ai_provider') || 'builtin';
+  const apiKey = localStorage.getItem('tie_ai_key') || '';
+
+  try {
+    if (provider === 'openai' && apiKey) {
+      await callOpenAiReview(text, reference);
+    } else if (provider === 'gemini' && apiKey) {
+      await callGeminiReview(text, reference);
+    } else {
+      // Built-in intelligent rule & pattern diagnostic engine
+      await runBuiltInCoach(text, reference);
+    }
+  } catch (err) {
+    console.error(err);
+    feedbackContent.innerHTML = `<div style="color: #f87171;">Error running AI diagnosis: ${err.message}. Falling back to built-in coach:</div>`;
+    await runBuiltInCoach(text, reference);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = '🤖 AI Review & Diagnose';
+  }
+}
+
+// Built-in comprehensive diagnostic expert (works 100% offline)
+async function runBuiltInCoach(input, reference) {
+  // simulate brief thinking latency for realism
+  await new Promise(r => setTimeout(r, 400));
+  
+  const issues = [];
+  const suggestions = [];
+  let corrected = input;
+  const lower = input.toLowerCase();
+
+  // Common learner issue 1: "sit in the library" vs "at the library" / "studying at the library"
+  if (lower.includes("sit in") || lower.includes("sit at") || lower.includes("sitting in")) {
+    issues.push({
+      type: "Word Choice & Natural Collocation",
+      detail: `Saying "<strong>I sit in the library</strong>" focuses strictly on the physical act of your body sitting on a chair, which native speakers rarely state directly. Instead, native speakers say where they are spending time or what they are doing: "<strong>I'm at the library</strong>" or "<strong>I'm studying at the library</strong>." Also, with public places and facilities (library, café, station), English naturally prefers the preposition <strong>"at"</strong> rather than "in" when describing location.`
+    });
+    corrected = corrected.replace(/I sit in the library/gi, "I'm at the library")
+                         .replace(/I sit at the library/gi, "I'm at the library");
+    suggestions.push("I'm at the library working on my writing.");
+    suggestions.push("I usually spend my afternoons at the library.");
+  }
+
+  // Common learner issue 2: "I am boring" vs "I am bored"
+  if (lower.includes("i am boring") || lower.includes("i'm boring")) {
+    issues.push({
+      type: "Grammar (Participle Confusion)",
+      detail: `Using "<strong>I am boring</strong>" means you are a dull, uninteresting person who bores others! To describe your own state of mind or feeling, use the -ed ending: "<strong>I am bored</strong>."`
+    });
+    corrected = corrected.replace(/i am boring/gi, "I'm feeling bored").replace(/i'm boring/gi, "I'm feeling bored");
+    suggestions.push("I'm feeling a bit bored right now.");
+  }
+
+  // Common learner issue 3: Stative verbs in continuous tense
+  if (lower.includes("i am knowing") || lower.includes("i am understanding")) {
+    issues.push({
+      type: "Stative Verb Misuse",
+      detail: `Verbs of cognition (know, understand, realize) are stative verbs and are typically not used in continuous '-ing' form. Use simple present: "<strong>I know</strong>" or "<strong>I understand</strong>."`
+    });
+    corrected = corrected.replace(/i am knowing/gi, "I know").replace(/i am understanding/gi, "I understand");
+  }
+
+  // Common learner issue 4: "make" vs "do"
+  if (lower.includes("make research") || lower.includes("make homework") || lower.includes("make exercise")) {
+    issues.push({
+      type: "Collocation (Do vs Make)",
+      detail: `Collocation error: In English, we <strong>do</strong> research, <strong>do</strong> homework, and <strong>do</strong> exercise, rather than "make".`
+    });
+    corrected = corrected.replace(/make research/gi, "do research")
+                         .replace(/make homework/gi, "do homework")
+                         .replace(/make exercise/gi, "do some exercise");
+  }
+
+  // Common learner issue 5: Lack of aspect/tense nuance (Simple present for current momentary action)
+  if (/^i (go|walk|eat|drink|read|write)\b/i.test(input) && !lower.includes("every") && !lower.includes("usually") && !lower.includes("often")) {
+    issues.push({
+      type: "Tense Nuance (Present Continuous vs Simple Present)",
+      detail: `In English, simple present ("I write", "I go") signifies general habits or eternal truths. If you are describing an action you are doing or planning right now, use the present continuous or immediate intention: "<strong>I'm writing...</strong>" or "<strong>I'm about to...</strong>"`
+    });
+    const verbMatch = input.match(/^i (go|walk|eat|drink|read|write)\b/i);
+    if (verbMatch) {
+      const v = verbMatch[1].toLowerCase();
+      const ingMap = { go: "heading", walk: "walking", eat: "having a bite", drink: "having a drink", read: "reading", write: "writing" };
+      corrected = corrected.replace(new RegExp(`^i ${v}\\b`, 'i'), `I'm ${ingMap[v] || v + 'ing'}`);
+    }
+  }
+
+  // Common learner issue 6: "very like"
+  if (lower.includes("very like") || lower.includes("very love")) {
+    issues.push({
+      type: "Modifier Collocation",
+      detail: `English does not allow "very" directly in front of verbs like like or love. Say "<strong>really like</strong>" or "like it <strong>very much</strong>."`
+    });
+    corrected = corrected.replace(/very like/gi, "really like").replace(/very love/gi, "really love");
+  }
+
+  // If no known patterns triggered, check general punctuation and flow
+  if (issues.length === 0) {
+    if (!/[.!?]$/.test(input.trim())) {
+      corrected = input.trim() + ".";
+    }
+    issues.push({
+      type: "Overall Naturalness Check",
+      detail: `Your sentence is grammatically clear! To make it sound even more spontaneous and like a native speaker's inner monologue, consider using chunked phrases like <em>"I'm just about to..."</em> or <em>"Let me quickly..."</em>.`
+    });
+    suggestions.push(`"As a matter of fact, ${input.charAt(0).toLowerCase() + input.slice(1)}"`);
+    suggestions.push(`"I'm just planning to ${input.replace(/^i /i, '').replace(/^[A-Z]/, c => c.toLowerCase())}"`);
+  }
+
+  renderFeedbackCard(input, issues, corrected, suggestions, reference);
+}
+
+function renderFeedbackCard(original, issues, corrected, suggestions, reference) {
+  const container = document.getElementById('aiFeedbackContent');
+  
+  let issuesHtml = issues.map(iss => `
+    <div style="background: rgba(239, 68, 68, 0.1); border-left: 3px solid #ef4444; padding: 8px 12px; border-radius: 4px;">
+      <div style="font-weight: 700; color: #fca5a5; font-size: 0.8rem; margin-bottom: 2px;">⚠️ ${iss.type}</div>
+      <div style="color: #cbd5e1; font-size: 0.84rem; line-height: 1.4;">${iss.detail}</div>
+    </div>
+  `).join('');
+
+  let suggestionsHtml = '';
+  if (suggestions.length > 0) {
+    suggestionsHtml = `
+      <div style="margin-top: 6px;">
+        <span style="font-size: 0.78rem; font-weight: 600; color: #94a3b8;">✨ Natural Native Alternatives:</span>
+        <ul style="margin: 4px 0 0 16px; color: #38bdf8; font-size: 0.85rem; line-height: 1.5;">
+          ${suggestions.map(s => `<li><span style="cursor: pointer; text-decoration: underline;" onclick="applySuggestion('${s.replace(/'/g, "\\'")}')">${s}</span> <span style="font-size: 0.75rem; color: #64748b;">(click to use)</span></li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <div>
+      <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 2px;">Original Sentence:</div>
+      <div style="color: #fca5a5; font-weight: 600; text-decoration: line-through; opacity: 0.85;">"${original}"</div>
+    </div>
+
+    ${issuesHtml}
+
+    <div style="background: rgba(16, 185, 129, 0.12); border-left: 3px solid #10b981; padding: 8px 12px; border-radius: 4px;">
+      <div style="font-weight: 700; color: #6ee7b7; font-size: 0.8rem; margin-bottom: 2px;">✅ Improved & Natural Revision:</div>
+      <div style="color: #f8fafc; font-weight: 600; font-size: 0.95rem;">"${corrected}"</div>
+      <div style="margin-top: 6px; display: flex; gap: 8px;">
+        <button class="btn btn-secondary btn-sm" onclick="speakText('${corrected.replace(/'/g, "\\'")}')">🔊 Hear Audio</button>
+        <button class="btn btn-primary btn-sm" onclick="applySuggestion('${corrected.replace(/'/g, "\\'")}')">Use This Correction</button>
+      </div>
+    </div>
+
+    ${suggestionsHtml}
+
+    <div style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">
+      Target Model Sentence: "${reference}"
+    </div>
+  `;
+}
+
+function applySuggestion(text) {
+  document.getElementById('buildInput').value = text;
+  speakText(text);
+}
+
+// Live OpenAI Provider
+async function callOpenAiReview(input, reference) {
+  const apiKey = localStorage.getItem('tie_ai_key');
+  const prompt = `You are a friendly, encouraging native English coach helping an English learner who wants to "think in English" without translating from their native language.
+The user wrote this sentence in step 3 (BUILD): "${input}"
+The reference native chunk they are learning is: "${reference}".
+
+Analyze their sentence:
+1. Identify any word mistakes, grammatical issues, or unidiomatic/unnatural phrases (for example, explain why "I sit in the library" is unnatural compared to "I'm at the library").
+2. Explain WHY it sounds unnatural or what the mistake is in simple, clear terms.
+3. Provide the most natural native revision.
+4. Give 2 alternative everyday variations.
+
+Format your reply as JSON with fields:
+{
+  "issues": [{"type": "issue name", "detail": "explanation"}],
+  "corrected": "clean revised sentence",
+  "suggestions": ["alternative 1", "alternative 2"]
+}`;
+
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model: "gpt-4o-mini",
+      messages: [{ role: "user", content: prompt }],
+      response_format: { type: "json_object" }
+    })
+  });
+
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error?.message || "OpenAI API request failed");
+  }
+
+  const data = await res.json();
+  const parsed = JSON.parse(data.choices[0].message.content);
+  renderFeedbackCard(input, parsed.issues || [], parsed.corrected, parsed.suggestions || [], reference);
+}
+
+// Live Gemini Provider
+async function callGeminiReview(input, reference) {
+  const apiKey = localStorage.getItem('tie_ai_key');
+  const prompt = `You are an expert native English coach helping an English learner learn to think directly in English.
+Learner input sentence: "${input}"
+Reference target chunk: "${reference}"
+
+Output valid JSON only with this structure:
+{
+  "issues": [{"type": "Issue title", "detail": "Explain why it is a mistake or unnatural and the cultural/linguistic reason"}],
+  "corrected": "natural corrected sentence",
+  "suggestions": ["variations 1", "variations 2"]
+}`;
+
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: "application/json" }
+    })
+  });
+
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error?.message || "Gemini API request failed");
+  }
+
+  const data = await res.json();
+  const rawText = data.candidates[0].content.parts[0].text;
+  const parsed = JSON.parse(rawText);
+  renderFeedbackCard(input, parsed.issues || [], parsed.corrected, parsed.suggestions || [], reference);
+}
+
+// Monologue Area
+function recordMonologueEntry() {
+  const text = document.getElementById('monologueInput').value.trim();
+  if (!text) return;
+  addToHistory(`[Inner Monologue] ${text}`);
+  document.getElementById('monologueInput').value = '';
+}
+
+function addToHistory(entry) {
+  const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  practiceLog.unshift({ time: timestamp, content: entry });
+  renderHistory();
+}
+
+function renderHistory() {
+  const container = document.getElementById('monologueHistory');
+  container.innerHTML = '';
+  if (practiceLog.length === 0) {
+    container.innerHTML = '<div style="font-size: 0.8rem; color: var(--muted);">No practice entries yet today. Try saving a variation!</div>';
+    return;
+  }
+  practiceLog.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'history-item';
+    div.innerHTML = `
+      <span>${item.content}</span>
+      <span style="font-size: 0.75rem; color: var(--muted);">${item.time}</span>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ---------------------------------------------------------------------
+// Voice Typing (Dictation for Step 3 BUILD)
+// ---------------------------------------------------------------------
+let voiceTypingRecognition = null;
+let isVoiceTyping = false;
+
+function toggleVoiceTyping() {
+  const btn = document.getElementById('btnVoiceTyping');
+  const indicator = document.getElementById('voiceTypingIndicator');
+  const input = document.getElementById('buildInput');
+
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    alert("Speech recognition is not supported in this browser. Please use Google Chrome, Edge, or Brave.");
+    return;
+  }
+
+  if (isVoiceTyping && voiceTypingRecognition) {
+    voiceTypingRecognition.stop();
+    return;
+  }
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  voiceTypingRecognition = new SpeechRecognition();
+  voiceTypingRecognition.lang = 'en-US';
+  voiceTypingRecognition.interimResults = true;
+  voiceTypingRecognition.continuous = false;
+
+  let finalTranscript = input.value;
+  if (finalTranscript && !finalTranscript.endsWith(' ')) finalTranscript += ' ';
+
+  voiceTypingRecognition.onstart = () => {
+    isVoiceTyping = true;
+    btn.classList.add('btn-primary');
+    btn.innerText = '⏹️ Stop Dictation';
+    indicator.style.display = 'flex';
+  };
+
+  voiceTypingRecognition.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; ++i) {
+      if (event.results[i].isFinal) {
+        finalTranscript += event.results[i][0].transcript;
+      } else {
+        interim += event.results[i][0].transcript;
+      }
+    }
+    input.value = finalTranscript + interim;
+  };
+
+  voiceTypingRecognition.onerror = (e) => {
+    console.error("Voice typing error:", e);
+    if (e.error === 'not-allowed') {
+      alert("Microphone permission was denied. If opening via file://, browser asks every time. Launch local server (see top button) for permanent permission!");
+    }
+  };
+
+  voiceTypingRecognition.onend = () => {
+    isVoiceTyping = false;
+    btn.classList.remove('btn-primary');
+    btn.innerText = '🎙️ Voice Typing (Dictate)';
+    indicator.style.display = 'none';
+  };
+
+  voiceTypingRecognition.start();
+}
+
+// ---------------------------------------------------------------------
+// Step 4: Audio Recording, Playback, and Recognition Check
+// ---------------------------------------------------------------------
+let mediaRecorder = null;
+let audioChunks = [];
+let recordedAudioBlob = null;
+let recordedAudioUrl = null;
+let isRecordingAudio = false;
+let step4Recognition = null;
+
+async function toggleAudioRecording() {
+  const btnRecord = document.getElementById('btnRecordToggle');
+  const btnPlayback = document.getElementById('btnPlaybackUser');
+
+  if (isRecordingAudio) {
+    // Stop recording
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+    }
+    if (step4Recognition) {
+      step4Recognition.stop();
+    }
+    return;
+  }
+
+  // Start recording
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data.size > 0) audioChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      recordedAudioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+      recordedAudioUrl = URL.createObjectURL(recordedAudioBlob);
+      btnPlayback.disabled = false;
+      btnPlayback.style.opacity = '1';
+      stream.getTracks().forEach(track => track.stop()); // release mic
+    };
+
+    mediaRecorder.start();
+    isRecordingAudio = true;
+    btnRecord.classList.remove('btn-primary');
+    btnRecord.classList.add('btn-accent');
+    btnRecord.innerText = '⏹️ Stop & Compare';
+
+    // Start recognition simultaneously
+    startSimultaneousRecognition();
+
+  } catch (err) {
+    console.error("Mic access error:", err);
+    alert("Microphone access failed: " + err.message + "\nTip: Make sure you allow microphone permissions in the browser address bar.");
+  }
+}
+
+function startSimultaneousRecognition() {
+  const evalBox = document.getElementById('speechEvaluationBox');
+  const transcriptDiv = document.getElementById('speechTranscriptText');
+  const detailDiv = document.getElementById('speechComparisonDetail');
+  const badge = document.getElementById('speechMatchBadge');
+
+  evalBox.style.display = 'block';
+  transcriptDiv.innerHTML = '<span style="color: #94a3b8; font-style: italic;">Listening to your voice... Speak clearly!</span>';
+  badge.innerText = 'Recording...';
+  badge.style.background = '#f59e0b';
+  badge.style.color = '#fff';
+
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    transcriptDiv.innerText = "(Speech-to-text not supported in this browser, but your audio recording will still work)";
+    return;
+  }
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  step4Recognition = new SpeechRecognition();
+  step4Recognition.lang = 'en-US';
+  step4Recognition.interimResults = false;
+
+  step4Recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    transcriptDiv.innerText = `"${transcript}"`;
+    evaluatePronunciationAccuracy(transcript);
+  };
+
+  step4Recognition.onerror = (e) => {
+    console.log("Recognition note:", e.error);
+    if (e.error !== 'no-speech') {
+      detailDiv.innerText = "Recognition status: " + e.error;
+    }
+  };
+
+  step4Recognition.onend = () => {
+    isRecordingAudio = false;
+    const btnRecord = document.getElementById('btnRecordToggle');
+    btnRecord.classList.remove('btn-accent');
+    btnRecord.classList.add('btn-primary');
+    btnRecord.innerText = '🎙️ Start Recording & Check';
+  };
+
+  step4Recognition.start();
+}
+
+function playUserRecording() {
+  if (!recordedAudioUrl) {
+    alert("Please record your voice first!");
+    return;
+  }
+  const audio = new Audio(recordedAudioUrl);
+  audio.play();
+}
+
+function speakTargetForComparison() {
+  const userText = document.getElementById('buildInput').value.trim() || SENTENCE_DB[activeIndex].text;
+  speakText(userText, 0.9);
+}
+
+function evaluatePronunciationAccuracy(userSpoken) {
+  const target = (document.getElementById('buildInput').value.trim() || SENTENCE_DB[activeIndex].text).toLowerCase().replace(/[^a-z0-9 ]/g, '');
+  const spoken = userSpoken.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+  const badge = document.getElementById('speechMatchBadge');
+  const detail = document.getElementById('speechComparisonDetail');
+
+  const targetWords = target.split(/\s+/).filter(Boolean);
+  const spokenWords = spoken.split(/\s+/).filter(Boolean);
+
+  let matches = 0;
+  targetWords.forEach(w => {
+    if (spokenWords.includes(w)) matches++;
+  });
+
+  const accuracy = Math.round((matches / Math.max(targetWords.length, 1)) * 100);
+
+  if (accuracy >= 85) {
+    badge.innerText = `Excellent Match (${accuracy}%)`;
+    badge.style.background = '#10b981';
+    badge.style.color = '#fff';
+    detail.innerHTML = `<span style="color: #34d399;">Great delivery! The speech recognizer easily captured your words. Check the Pronunciation & Linking Coach below for connected speech polish.</span>`;
+  } else if (accuracy >= 55) {
+    badge.innerText = `Good Attempt (${accuracy}%)`;
+    badge.style.background = '#f59e0b';
+    badge.style.color = '#fff';
+    detail.innerHTML = `<span style="color: #fbbf24;">Some words were missed or blended unexpectedly. Playback your voice and click <strong>Pronunciation & Linking Coach</strong> to see linking rules and stress traps!</span>`;
+  } else {
+    badge.innerText = `Needs Clearer Articulation (${accuracy}%)`;
+    badge.style.background = '#ef4444';
+    badge.style.color = '#fff';
+    detail.innerHTML = `<span style="color: #fca5a5;">Heard significant differences. Replay your recording to spot where hesitation occurred.</span>`;
+  }
+}
+
+// ---------------------------------------------------------------------
+// Pronunciation Difficulties: Flap T, Linking & Word Stress Breakdown
+// ---------------------------------------------------------------------
+function analyzePronunciationDifficulties() {
+  const guideBox = document.getElementById('pronunciationGuideBox');
+  const content = document.getElementById('pronunciationGuideContent');
+  const rawText = document.getElementById('buildInput').value.trim() || SENTENCE_DB[activeIndex].text;
+
+  guideBox.style.display = 'block';
+  
+  const text = rawText.toLowerCase();
+  const tips = [];
+
+  // 1. Flap T (American English /t/ and /d/ between vowels)
+  const flapPatterns = [
+    { regex: /\b(better|water|bottle|getting|waiting|settle|little|matter|city|party|later)\b/gi, rule: "Flap T inside word", note: "The 't' sits between two vowels, so your tongue quickly taps the alveolar ridge—sounds like a soft fast 'd' (e.g. <em>beh-der</em>, <em>wa-der</em>, <em>geh-ding</em>)." },
+    { regex: /\b(out of|a lot of|put it|get it|let it|what if|at all|write it|meet up|wait a|got a|hit it)\b/gi, rule: "Flap T across words (Linking)", note: "When a word ending in 't' is followed by a vowel, link them together with a Flap T (e.g., <em>'put it'</em> sounds like <em>'pu-dit'</em>, <em>'out of'</em> sounds like <em>'ow-duv'</em>)." }
+  ];
+
+  flapPatterns.forEach(p => {
+    const matches = rawText.match(p.regex);
+    if (matches) {
+      const unique = [...new Set(matches.map(m => m.toLowerCase()))];
+      tips.push({
+        title: `👅 Flap T (Soft /d/ Tap): ${unique.join(', ')}`,
+        explanation: p.note,
+        drill: unique.map(u => `Say: "${u}" as one fluid sound without an explosive puff of air.`).join('<br>')
+      });
+    }
+  });
+
+  // 2. Consonant to Vowel Linking
+  const linkingRegex = /\b([a-z]+[bcdfghjklmnpqrstvwxyz]) ([aeiou][a-z]*)\b/gi;
+  let linkMatches = [];
+  let m;
+  while ((m = linkingRegex.exec(rawText)) !== null) {
+    if (!['and', 'the', 'to', 'a'].includes(m[1].toLowerCase())) {
+      linkMatches.push(`"${m[1]} ${m[2]}" ➔ [${m[1]}-${m[2]}]`);
+    }
+  }
+  if (linkMatches.length > 0) {
+    const sample = linkMatches.slice(0, 3);
+    tips.push({
+      title: `🔗 Smooth Word Linking (Consonant ➔ Vowel)`,
+      explanation: `Native speakers do not pause between words. The ending consonant jumps over and acts as the beginning of the next vowel sound.`,
+      drill: sample.join(' &nbsp;•&nbsp; ')
+    });
+  }
+
+  // 3. Sentence Stress & Rhythm (Content Words vs Structure Words)
+  const words = rawText.split(/\s+/).filter(Boolean);
+  const stressedWords = [];
+  const unstressedWords = [];
+  const functionWords = new Set(['i', 'me', 'my', 'you', 'your', 'he', 'she', 'it', 'we', 'they', 'the', 'a', 'an', 'in', 'on', 'at', 'to', 'for', 'of', 'and', 'but', 'or', 'so', 'is', 'am', 'are', 'was', 'were', 'as', 'than', 'this', 'that']);
+
+  words.forEach(w => {
+    const clean = w.toLowerCase().replace(/[^a-z]/g, '');
+    if (functionWords.has(clean)) {
+      unstressedWords.push(w);
+    } else {
+      stressedWords.push(w);
+    }
+  });
+
+  const stressVisualization = words.map(w => {
+    const clean = w.toLowerCase().replace(/[^a-z]/g, '');
+    if (functionWords.has(clean)) {
+      return `<span style="color: #64748b; font-size: 0.82rem;">${w}</span>`;
+    } else {
+      return `<strong style="color: #fbbf24; font-size: 1.05rem; text-decoration: underline;">${w.toUpperCase()}</strong>`;
+    }
+  }).join(' ');
+
+  tips.push({
+    title: `🥁 Rhythm & Sentence Stress (English is Stress-Timed)`,
+    explanation: `Do not give equal time to every word! Speak small grammar words fast and softly, and stretch/pitch UP on the capital stressed words:`,
+    drill: `<div style="background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 6px; line-height: 1.8;">${stressVisualization}</div>`
+  });
+
+  // Render tips into guide box
+  content.innerHTML = tips.map(t => `
+    <div style="background: rgba(139, 92, 246, 0.12); border-left: 3px solid #8b5cf6; padding: 10px 14px; border-radius: 6px;">
+      <div style="font-weight: 700; color: #c4b5fd; margin-bottom: 3px;">${t.title}</div>
+      <div style="color: #cbd5e1; font-size: 0.84rem; margin-bottom: 6px;">${t.explanation}</div>
+      <div style="color: #38bdf8; font-size: 0.85rem;">${t.drill}</div>
+    </div>
+  `).join('');
+}
+
+// ---------------------------------------------------------------------
+// Localhost Permission Guidance Modal
+// ---------------------------------------------------------------------
+function showLocalServerModal() {
+  alert(`🎙️ Why does Chrome ask for Microphone permission every time?\n\nWhen opening an HTML file directly (file:///...), browsers treat it as a new security origin each session, so they intentionally do not remember "Always Allow".\n\nTo make your browser remember microphone permission forever:\n1. Open your terminal in this folder\n2. Run: python -m http.server 8000\n3. Visit: http://localhost:8000/think_in_english_trainer.html in Chrome\n\nOnce on http://localhost:8000, click "Always Allow" once and Chrome will never ask again!`);
+}
+
+// Export Log to Markdown
+function exportPracticeLog() {
+  if (practiceLog.length === 0) {
+    alert("Your practice log is currently empty.");
+    return;
+  }
+  let md = `# Daily English Practice Log - ${new Date().toISOString().split('T')[0]}\n\n`;
+  md += `## Completed Variations & Monologues\n`;
+  practiceLog.forEach(item => {
+    md += `- **[${item.time}]** ${item.content}\n`;
+  });
+  
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `english_thinking_log_${new Date().toISOString().split('T')[0]}.md`;
+  a.click();
+}
+
+// Initialize on load
+window.addEventListener('DOMContentLoaded', () => {
+  initLibrary();
+  updateTimerDisplay();
+  renderHistory();
+});
+</script>
+</body>
+</html>

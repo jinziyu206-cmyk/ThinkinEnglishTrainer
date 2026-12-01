@@ -106,9 +106,9 @@ if os.path.exists(html_path):
     with open(html_path, "r", encoding="utf-8") as f:
         html_content = f.read()
     
-    # Render the HTML/JS application inside Streamlit via components.html
+    # Render with a generous height (e.g. 3500px) so the browser uses the main outer scrollbar smoothly
     import streamlit.components.v1 as components
-    components.html(html_content, height=850, scrolling=True)
+    components.html(html_content, height=3500, scrolling=False)
 else:
     st.error("Could not find index.html in the project directory!")
 
